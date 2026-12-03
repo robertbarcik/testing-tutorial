@@ -3,6 +3,15 @@
 A hands-on progression through testing LLM applications, from manual spot-checks to automated
 pipelines and security testing. Each notebook builds on the previous one.
 
+## Languages
+
+The notebooks are written in English. The whole course is also available in two translations: the explanations and the code comments are translated, while the code, the prompts and the saved outputs stay exactly as in the English original.
+
+- 🇨🇿 **Čeština:** [`translations/cs/`](translations/cs/)
+- 🇸🇰 **Slovenčina:** [`translations/sk/`](translations/sk/)
+
+Each translated notebook has its own "Open in Colab" badge. The translations were made with AI (Claude) and checked automatically so that only comments changed in the code; where a phrase is unclear, the English original decides.
+
 ## The testing ladder
 
 | Notebook | What it covers |

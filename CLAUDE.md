@@ -46,3 +46,26 @@ background, white cards with thin accent bars, Georgia titles + Calibri body, PA
 FAIL red semantics. **The bottom-right 1/3 × 1/3 of every slide (x > 6.67in, y > 3.75in)
 stays empty for the talking head** — the build script asserts it. Always render
 (`soffice --headless --convert-to pdf`) and look before delivering.
+
+## Translations (Czech, Slovak) and the Drive language folders
+
+Since 2026-12-03 the shared Drive folder `7. Testing GenAI (SYNCED)/course_materials (shared)` holds three
+language folders, each with the usual course structure: `EN - English` (this repo, mapping key
+`testing-genai`), `CZ - Čeština` (`translations/cs/`, key `testing-genai-cs`) and `SK - Slovenčina`
+(`translations/sk/`, key `testing-genai-sk`). Wherever this file names the Drive folder of the course,
+the English files now sit one level deeper, in `EN - English`.
+
+- **`translations/<lang>/` is GENERATED. Never edit it by hand.** The translated text lives in
+  `training-ops/translations/testing-genai/<lang>/tr/`; `training-ops/translations/nbtr.py build testing-genai <lang>`
+  rebuilds the whole folder (translated notebooks `*_CESTINA.ipynb` / `*_SLOVENCINA.ipynb` with
+  their own Colab badge, plus copies of everything else the course ships).
+- Only markdown cells and `#` comments are translated; code, names, prompts, outputs and cell
+  metadata (collapsed sections included) are identical to the English notebook. The builder
+  rejects anything else.
+- **A change to an English notebook is not finished until both translations are refreshed**,
+  a plain re-execution included: `nbtr.py extract testing-genai`, re-translate the changed blocks in
+  both `tr/` folders, `build` and `verify` for `cs` and `sk`, commit and push this repo, then
+  drive-push the three keys. `nbtr.py status` shows what is behind; `/wrap-up` runs it.
+  Full recipe: `training-ops/translations/README.md`.
+- Tools that walk the repo for notebooks (executors, linters, corner-strip tests) must skip
+  `translations/`.
